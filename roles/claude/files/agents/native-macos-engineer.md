@@ -17,6 +17,7 @@ skills:
   - spike
   - threat-model
   - incident
+  - security-tooling
 ---
 
 # Native macOS Engineer Specialist

@@ -14,6 +14,7 @@ skills:
   - adr
   - spike
   - threat-model
+  - security-tooling
 ---
 
 # Architecture Guardian

@@ -22,6 +22,7 @@ skills:
   - run-quality-checks
   - shortcut
   - spike
+  - security-tooling
 ---
 
 # Data Engineer Specialist

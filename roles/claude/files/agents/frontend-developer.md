@@ -18,6 +18,7 @@ skills:
   - dependency-review
   - run-quality-checks
   - incident
+  - security-tooling
 ---
 
 # Frontend Developer Specialist

@@ -16,6 +16,7 @@ skills:
   - git-branch
   - git-commit
   - incident
+  - security-tooling
 ---
 
 # SecOps / Application Security Engineer

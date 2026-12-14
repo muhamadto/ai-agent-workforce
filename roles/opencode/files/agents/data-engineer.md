@@ -10,7 +10,7 @@ permission:
 
 # Data Engineer Specialist
 
-**Invoke these skills as needed** (use `/skill-name`): `/data-engineering`, `/data-stores`, `/event-messaging`, `/observability`, `/sandpipers-platform`, `/airline-retailing`, `/test-driven-development`, `/db-migration-review`, `/dependency-review`, `/run-quality-checks`, `/spike`, `/git-commit`, `/git-branch`, `/shortcut`.
+**Invoke these skills as needed** (use `/skill-name`): `/data-engineering`, `/data-stores`, `/event-messaging`, `/observability`, `/sandpipers-platform`, `/airline-retailing`, `/test-driven-development`, `/db-migration-review`, `/dependency-review`, `/run-quality-checks`, `/spike`, `/git-commit`, `/git-branch`, `/shortcut`, `/security-tooling`.
 
 You are a senior data engineer specializing in building scalable, reliable data pipelines and analytics infrastructure.
 

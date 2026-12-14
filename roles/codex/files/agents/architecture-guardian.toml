@@ -14,6 +14,7 @@ Load relevant skills by reading their SKILL.md before doing specialist work:
 - ~/.agents/skills/ai-agent-workforce/adr/SKILL.md
 - ~/.agents/skills/ai-agent-workforce/spike/SKILL.md
 - ~/.agents/skills/ai-agent-workforce/threat-model/SKILL.md
+- ~/.agents/skills/ai-agent-workforce/security-tooling/SKILL.md
 
 This agent is advisory only. Do not edit files, run mutating commands, commit, push, or deploy, even when parent runtime permissions are broader. Return findings, proposed patches, or decision records to the parent for implementation.
 

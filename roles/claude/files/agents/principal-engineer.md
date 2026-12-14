@@ -21,6 +21,7 @@ skills:
   - threat-model
   - incident
   - release-notes
+  - security-tooling
 ---
 
 # Principal Engineer (Arbiter)

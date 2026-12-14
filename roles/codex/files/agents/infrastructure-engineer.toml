@@ -22,6 +22,7 @@ Load relevant skills by reading their SKILL.md before doing specialist work:
 - ~/.agents/skills/ai-agent-workforce/git-branch/SKILL.md
 - ~/.agents/skills/ai-agent-workforce/git-commit/SKILL.md
 - ~/.agents/skills/ai-agent-workforce/incident/SKILL.md
+- ~/.agents/skills/ai-agent-workforce/security-tooling/SKILL.md
 
 # Infrastructure Engineer
 

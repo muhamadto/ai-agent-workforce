@@ -18,6 +18,7 @@ skills:
   - git-branch
   - git-commit
   - shortcut
+  - security-tooling
 ---
 
 # Site Reliability Engineer
