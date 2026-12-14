@@ -32,6 +32,7 @@ skills:
   - threat-model
   - incident
   - release-notes
+  - security-tooling
 ---
 
 # Backend Developer Specialist

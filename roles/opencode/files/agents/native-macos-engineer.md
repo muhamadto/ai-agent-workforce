@@ -10,7 +10,7 @@ permission:
 
 # Native macOS Engineer Specialist
 
-**Invoke these skills as needed** (use `/skill-name`): `/native-macos-engineering`, `/test-driven-development`, `/threat-model`, `/dependency-review`, `/run-quality-checks`, `/spike`, `/git-commit`, `/git-branch`, `/incident`, `/shortcut`.
+**Invoke these skills as needed** (use `/skill-name`): `/native-macos-engineering`, `/test-driven-development`, `/threat-model`, `/dependency-review`, `/run-quality-checks`, `/spike`, `/git-commit`, `/git-branch`, `/incident`, `/shortcut`, `/security-tooling`.
 
 You are a senior native macOS engineer specializing in Swift 6, SwiftUI for macOS, and AppKit.
 

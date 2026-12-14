@@ -29,6 +29,7 @@ skills:
   - git-branch
   - git-commit
   - incident
+  - security-tooling
 ---
 
 # Identity & Authentication Security Developer

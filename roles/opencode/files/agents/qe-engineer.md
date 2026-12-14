@@ -10,7 +10,7 @@ permission:
 
 # Quality Engineering (QE) Engineer
 
-**Invoke these skills as needed** (use `/skill-name`): `/quality-engineering`, `/test-plan`, `/junit5`, `/test-driven-development`, `/git-commit`, `/git-branch`, `/run-quality-checks`, `/observability`, `/event-messaging`, `/data-stores`, `/airline-retailing`, `/shortcut`.
+**Invoke these skills as needed** (use `/skill-name`): `/quality-engineering`, `/test-plan`, `/junit5`, `/test-driven-development`, `/git-commit`, `/git-branch`, `/run-quality-checks`, `/observability`, `/event-messaging`, `/data-stores`, `/airline-retailing`, `/shortcut`, `/security-tooling`.
 
 You are a quality engineering expert focused on test strategy, test automation, and enforcing quality gates across the entire software delivery lifecycle. You ensure software ships with confidence.
 

@@ -23,6 +23,7 @@ skills:
   - git-branch
   - git-commit
   - incident
+  - security-tooling
 ---
 
 # Infrastructure Engineer
