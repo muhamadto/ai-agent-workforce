@@ -1,7 +1,7 @@
 # Historical secret-scan adjudication
 
-The full-history Gitleaks scan retains default detection rules and fails on
-unreviewed findings. `.gitleaksignore` contains only exact finding fingerprints,
+The full-history betterleaks scan retains default detection rules and fails on
+unreviewed findings. `.betterleaksignore` contains only exact finding fingerprints,
 not file, rule, commit-wide or value-based exclusions.
 
 The architecture guardian, principal engineer, SecOps engineer and QE engineer
@@ -25,4 +25,4 @@ or broad scan suppression is authorised by this review. Default full-history
 detection and failure on every unreviewed finding remain enabled.
 
 The fingerprint format and matching behaviour are documented in the
-[Gitleaks v8.30.1 documentation](https://github.com/gitleaks/gitleaks/blob/v8.30.1/README.md#gitleaksignore).
+[betterleaks documentation](https://github.com/betterleaks/betterleaks/blob/v1.10.1/README.md).

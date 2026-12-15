@@ -15,7 +15,7 @@ Who may change the approved list: the principal-engineer, through an ADR (see th
 
 | Layer | Approved tools | Placement |
 |---|---|---|
-| Secrets | Gitleaks (CI), betterleaks (pre-commit hook) | Pre-commit hook and a required CI job |
+| Secrets | betterleaks (pre-commit hook and CI) | Pre-commit hook and a required CI job |
 | Images and dependencies | Grype, OSV-Scanner, Docker Scout | Required CI job on every build; rescan on a schedule |
 | Kubernetes config | kube-linter, Polaris | CI against rendered manifests |
 | Policy | Conftest | CI, policies kept in the repository |
