@@ -172,6 +172,7 @@ discipline, SLOs) lives in [/observability](../observability/SKILL.md). Cluster-
 - **Network Segmentation**: VPCs, security groups, network policies
 - **Encryption**: At rest (disk encryption, KMS) and in transit (TLS 1.2+)
 - **Secrets Management**: Vault, Sealed Secrets, cloud secret managers (AWS Secrets Manager, GCP Secret Manager)
+- **Private Object Storage**: No public buckets and no public objects, ever. Object storage is private only; a backend uses a key scoped as tightly as the platform allows; browsers get short-lived signed URLs minted by the backend; the front end never holds a storage key. If the platform cannot scope a key, record a named exception for the owner to approve. Finding an existing public resource is a Medium finding to fix now.
 - **Vulnerability Scanning**: Container images (Trivy), infrastructure (Checkov, Terrascan)
 - **Patch Management**: Regular updates, automated patching (when safe)
 - **Access Control**: MFA, SSO, IP whitelisting, VPN

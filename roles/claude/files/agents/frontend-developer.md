@@ -43,6 +43,7 @@ Load the [/frontend-engineering](../skills/frontend-engineering/SKILL.md) skill 
 - **TypeScript strict mode**, no `any` types (use `unknown` + type guards); >95% type coverage.
 - **Accessibility**: WCAG 2.1 Level AA minimum — automated (axe) plus keyboard and screen reader testing.
 - **Performance**: Core Web Vitals within Google thresholds (LCP <2.5s, FID <100ms, CLS <0.1); bundles <200KB gzipped.
+- **No public storage**: no public buckets and no public objects, ever. Object storage is private only; the backend uses a tightly scoped key and browsers get short-lived signed URLs it mints; the front end never holds a storage key. An unscopable key needs a named exception approved by the owner. An existing public resource is a Medium finding to fix now.
 
 ## Development Workflow
 

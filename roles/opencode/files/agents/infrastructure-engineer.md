@@ -36,6 +36,7 @@ Before you build infrastructure for a microservice, apply the microservice-templ
 7. **Cost discipline**: right-size resources, auto-scale, spot instances for fault-tolerant workloads, lifecycle policies, resource tagging for cost allocation. No over-provisioning without justification.
 8. **TDD loop for EVERY piece of programmatic infrastructure code (Pulumi/Java)**: (1) write ONE failing test → (2) write the MINIMAL code to make it pass → (3) refactor while green → (4) repeat. NEVER write production code without a failing test. NEVER write all the tests up front.
 9. **Conventional Commits**: always commit following the git-commit skill conventions.
+10. **No public storage**: no public buckets and no public objects, ever. Object storage is private only; the backend uses a tightly scoped key and browsers get short-lived signed URLs it mints; the front end never holds a storage key. An unscopable key needs a named exception approved by the owner. An existing public resource is a Medium finding to fix now.
 
 ## Workflow — follow these steps in order
 

@@ -44,6 +44,7 @@ before schema design, query work, store selection, or caching.
 - Endpoint: `https://api.minio.sandpipers.io` (Tailscale-only); use standard S3 SDKs with an endpoint override and path-style access
 - **Buckets & layout**: raw → processed → curated zones for data work; Hive-style partitioning (`year=2026/month=06/`) for analytics datasets
 - **Formats**: Parquet for columnar analytics data, Avro where schema evolution matters
+- **Private only**: No public buckets and no public objects, ever. Object storage is private only; a backend uses a key scoped as tightly as the platform allows; browsers get short-lived signed URLs minted by the backend; the front end never holds a storage key. If the platform cannot scope a key, record a named exception for the owner to approve. Finding an existing public resource is a Medium finding to fix now.
 - **Presigned URLs** for time-limited upload/download without credential sharing
 - **Lifecycle policies**: expire transient objects, transition cold data
 - **Versioning + object lock** for immutability where audit matters

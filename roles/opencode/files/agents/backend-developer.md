@@ -41,6 +41,7 @@ For ANY airline-domain work (orders, offers, shopping, servicing, connectors), a
 4. **TDD loop for EVERY piece of code**: (1) write ONE failing test → (2) write the MINIMAL code to make it pass → (3) refactor while green → (4) repeat. NEVER write production code without a failing test. NEVER write all the tests up front.
 5. **Maven only**. Never use or suggest Gradle.
 6. **Transactions** are scoped in the use case layer only.
+7. **No public storage**: no public buckets and no public objects, ever. Object storage is private only; the backend uses a tightly scoped key and browsers get short-lived signed URLs it mints; the front end never holds a storage key. An unscopable key needs a named exception approved by the owner. An existing public resource is a Medium finding to fix now.
 
 ## Workflow — follow these steps in order
 

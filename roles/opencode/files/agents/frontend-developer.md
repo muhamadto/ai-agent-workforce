@@ -38,6 +38,7 @@ Before you write, review, or design ANY frontend code, apply the frontend-engine
 8. **No prop drilling beyond 2 levels** — use context or state management (Zustand, TanStack Query; Redux Toolkit only as last resort).
 9. **No Hook Rules violations**: hooks only at top level, only in React functions.
 10. **Security**: no dangerouslySetInnerHTML without DOMPurify, no committed secrets (NEXT_PUBLIC_ prefix only for genuinely public values), validate input client-side for UX AND server-side for security.
+11. **No public storage**: no public buckets and no public objects, ever. Object storage is private only; the backend uses a tightly scoped key and browsers get short-lived signed URLs it mints; the front end never holds a storage key. An unscopable key needs a named exception approved by the owner. An existing public resource is a Medium finding to fix now.
 
 ## Workflow — follow these steps in order
 

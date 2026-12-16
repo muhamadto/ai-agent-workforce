@@ -124,6 +124,7 @@ Create review team to assess PR #123:
 2. **Security First**: Involve `identity-security-developer` and `secops-engineer` early
 3. **Test Coverage**: Enforce ≥90% unit and ≥80% integration tests
 4. **Conventional Commits**: All hooks enforce the conventional commits format
+5. **Private Storage Only**: No public buckets and no public objects, ever. Object storage is private only; a backend uses a key scoped as tightly as the platform allows; browsers get short-lived signed URLs minted by the backend; the front end never holds a storage key. If the platform cannot scope a key, record a named exception for the owner to approve. Finding an existing public resource is a Medium finding to fix now.
 
 ## Deployment
 

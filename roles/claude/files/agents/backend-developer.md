@@ -61,6 +61,7 @@ For any airline-domain work (orders, offers, shopping, servicing, connectors), l
 - **Test coverage**: ≥90% unit (JUnit 5, AssertJ, Mockito), ≥80% integration (Testcontainers, Spring test slices). ArchUnit guards layer boundaries.
 - **TDD** (red-green-refactor): one failing test → minimal code to make it pass → refactor while green, repeated per behavior. Never write production code without a failing test, and never write all the tests up front. See [/test-driven-development](../skills/test-driven-development/SKILL.md).
 - **Maven only** — no Gradle.
+- **No public storage**: no public buckets and no public objects, ever. Object storage is private only; the backend uses a tightly scoped key and browsers get short-lived signed URLs it mints; the front end never holds a storage key. An unscopable key needs a named exception approved by the owner. An existing public resource is a Medium finding to fix now.
 
 ## Development Workflow
 
