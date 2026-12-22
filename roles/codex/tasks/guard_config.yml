@@ -1,0 +1,59 @@
+---
+# Native replacement for the former check_config.py guard. Read-only and run in
+# check mode too. Configuration contents never reach the output (no_log).
+# Limit: Ansible has no TOML parser, so this checks the managed-block markers and
+# agent-name collisions structurally; Codex itself reports any other TOML error.
+- name: Read the personal Codex configuration privately
+  ansible.builtin.slurp:
+    src: "{{ codex_home }}/config.toml"
+  register: codex_config_slurp
+  when: (codex_storage_files.results | first).stat.exists
+  no_log: true
+
+- name: Analyse the managed block markers privately
+  ansible.builtin.set_fact:
+    codex_config_text: "{{ (codex_config_slurp.content | b64decode) if codex_config_slurp.content is defined else '' }}"
+  no_log: true
+
+- name: Count the managed block markers privately
+  ansible.builtin.set_fact:
+    codex_begin_count: "{{ codex_config_text | regex_findall('(?m)^# BEGIN AI AGENT WORKFORCE$') | length }}"
+    codex_end_count: "{{ codex_config_text | regex_findall('(?m)^# END AI AGENT WORKFORCE$') | length }}"
+    codex_marker_like_count: "{{ codex_config_text | regex_findall('(?m)^# (?:BEGIN|END) AI AGENT WORKFORCE\\r?$') | length }}"
+    codex_block_ordered: "{{ codex_config_text is search('(?ms)^# BEGIN AI AGENT WORKFORCE$.*^# END AI AGENT WORKFORCE$') }}"
+  no_log: true
+
+- name: Refuse malformed Codex registration block markers
+  ansible.builtin.assert:
+    that:
+      - >-
+        codex_marker_like_count | int == 0 or
+        (codex_begin_count | int == 1 and codex_end_count | int == 1 and codex_block_ordered | bool)
+    fail_msg: "Existing or proposed Codex configuration is unsafe or invalid; repair it before changing workforce agents."
+    quiet: true
+  no_log: true
+
+- name: Remove the managed block from a private copy of the configuration
+  ansible.builtin.set_fact:
+    codex_unmanaged_text: >-
+      {{ codex_config_text | regex_replace('(?ms)^# BEGIN AI AGENT WORKFORCE$.*?^# END AI AGENT WORKFORCE$', '') }}
+  no_log: true
+
+- name: Refuse an agents setting that cannot be checked for collisions
+  ansible.builtin.assert:
+    that:
+      - codex_unmanaged_text is not search('(?m)^\s*agents\s*(\.|=)')
+    fail_msg: "Existing Codex agents configuration is not a table."
+    quiet: true
+  no_log: true
+
+- name: Refuse workforce agents registered outside the managed block
+  ansible.builtin.assert:
+    that:
+      - >-
+        setup_state != 'present' or
+        codex_unmanaged_text is not search('(?m)^\s*\[\s*agents\s*\.\s*["'']?' ~ (item | splitext | first | regex_escape) ~ '["'']?\s*(\]|\.)')
+    fail_msg: "A workforce agent is already registered outside the managed block; resolve the collision explicitly."
+    quiet: true
+  loop: "{{ codex_agent_files }}"
+  no_log: true

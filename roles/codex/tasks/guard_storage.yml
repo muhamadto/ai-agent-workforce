@@ -1,0 +1,119 @@
+---
+# Native replacement for the former check_storage.py guard. Read-only: every task
+# here also runs in check mode and nothing changes before the guard passes.
+- name: Resolve Codex storage paths
+  ansible.builtin.set_fact:
+    codex_user_home: "{{ ansible_facts['user_dir'] }}"
+    codex_protected_roots: >-
+      {{ [ansible_facts['user_dir'], codex_home, codex_home ~ '/agents',
+          ansible_facts['user_dir'] ~ '/.agents', ansible_facts['user_dir'] ~ '/.agents/skills'] }}
+    codex_storage_roots: >-
+      {{ [ansible_facts['user_dir'], codex_home, codex_home ~ '/agents', codex_managed_dir,
+          codex_managed_dir ~ '/agents', ansible_facts['user_dir'] ~ '/.agents',
+          ansible_facts['user_dir'] ~ '/.agents/skills'] }}
+
+- name: Require absolute storage paths without parent references
+  ansible.builtin.assert:
+    that:
+      - item is match('^/')
+      - "'..' not in item.split('/')"
+    fail_msg: "Codex storage requires absolute directory paths."
+    quiet: true
+  loop: "{{ codex_storage_roots }}"
+
+- name: Refuse managed storage that contains native or user storage roots
+  ansible.builtin.assert:
+    that:
+      - item != codex_managed_dir
+      - not ((item | realpath | lower) ~ '/').startswith((codex_managed_dir | realpath | lower) ~ '/')
+    fail_msg: "Codex managed storage must not contain native or user storage roots."
+    quiet: true
+  loop: "{{ codex_protected_roots }}"
+
+- name: List every Codex storage directory and its parents
+  ansible.builtin.set_fact:
+    codex_storage_directories: >-
+      {%- set found = namespace(paths=[]) -%}
+      {%- for root in codex_storage_roots -%}
+      {%- set parts = root.split('/')[1:] -%}
+      {%- for count in range(1, parts | length + 1) -%}
+      {%- set found.paths = found.paths + ['/' ~ parts[:count] | join('/')] -%}
+      {%- endfor -%}
+      {%- endfor -%}
+      {{ found.paths | unique | sort | list }}
+
+- name: Inspect Codex storage directories without following links
+  ansible.builtin.stat:
+    path: "{{ item }}"
+    follow: false
+    get_checksum: false
+  loop: "{{ codex_storage_directories }}"
+  register: codex_storage_stats
+
+- name: Require real directories, not redirects
+  ansible.builtin.assert:
+    that:
+      - not item.stat.exists or item.stat.isdir
+    fail_msg: "Codex storage requires real directories, not redirects."
+    quiet: true
+  loop: "{{ codex_storage_stats.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+
+- name: Inspect the Codex ownership marker without following links
+  ansible.builtin.stat:
+    path: "{{ codex_managed_dir }}/.managed"
+    follow: false
+    get_checksum: false
+  register: codex_marker
+
+- name: Require a regular single-link ownership marker
+  ansible.builtin.assert:
+    that:
+      - not codex_marker.stat.exists or (codex_marker.stat.isreg and codex_marker.stat.nlink == 1)
+    fail_msg: "Codex storage requires regular single-link files."
+    quiet: true
+
+- name: Read the Codex ownership marker
+  ansible.builtin.slurp:
+    src: "{{ codex_managed_dir }}/.managed"
+  register: codex_marker_content
+  when: codex_marker.stat.exists
+
+- name: Determine Codex directory ownership
+  ansible.builtin.set_fact:
+    codex_marker_name: >-
+      {{ ((codex_marker_content.content | b64decode) if codex_marker.stat.exists else '')
+         | regex_replace('^(.*?)\n?\Z', '\1') }}
+
+- name: Determine whether this role owns the Codex managed directory
+  ansible.builtin.set_fact:
+    codex_directory_owned: >-
+      {{ codex_marker_name == 'ai-agent-workforce:codex'
+         or (codex_marker_name == 'ai-agent-workforce'
+             and codex_managed_dir == codex_user_home ~ '/.codex/ai-agent-workforce') }}
+
+- name: Refuse a malformed Codex ownership marker
+  ansible.builtin.assert:
+    that:
+      - not codex_marker.stat.exists or codex_directory_owned
+    fail_msg: "Codex ownership marker is malformed."
+    quiet: true
+
+- name: Inspect Codex configuration and managed agent files without following links
+  ansible.builtin.stat:
+    path: "{{ item }}"
+    follow: false
+    get_checksum: false
+  loop: "{{ [codex_home ~ '/config.toml'] + (codex_agent_files | map('regex_replace', '^', codex_managed_dir ~ '/agents/') | list) }}"
+  register: codex_storage_files
+
+- name: Require regular single-link Codex files
+  ansible.builtin.assert:
+    that:
+      - not item.stat.exists or (item.stat.isreg and item.stat.nlink == 1)
+    fail_msg: "Codex storage requires regular single-link files."
+    quiet: true
+  loop: "{{ codex_storage_files.results }}"
+  loop_control:
+    label: "{{ item.item }}"
