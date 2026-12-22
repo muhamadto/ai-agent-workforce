@@ -1,5 +1,5 @@
 ---
-# Native replacement for the former check_storage.py guard. Read-only: every task
+# Guards Codex storage before any change. Read-only: every task
 # here also runs in check mode and nothing changes before the guard passes.
 - name: Resolve Codex storage paths
   ansible.builtin.set_fact:

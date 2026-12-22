@@ -1,5 +1,5 @@
 ---
-# Native replacement for the former check_config.py guard. Read-only and run in
+# Validates the personal Codex configuration before any change. Read-only and run in
 # check mode too. Configuration contents never reach the output (no_log).
 # Limit: Ansible has no TOML parser, so this checks the managed-block markers and
 # agent-name collisions structurally; Codex itself reports any other TOML error.
