@@ -41,79 +41,6 @@
     mode: '0640'
     timeout: 30
 
-# ── GitHub skill sources ──────────────────────────────────────────────────────
-
-- name: Check if git is available
-  ansible.builtin.command: which git
-  register: skills_git_check
-  failed_when: false
-  changed_when: false
-  when:
-    - github_skill_sources is defined
-    - github_skill_sources | length > 0
-
-- name: Ensure GitHub skills cache directory exists
-  ansible.builtin.file:
-    path: "{{ ansible_facts['user_dir'] }}/.skills/.cache/repos"
-    state: directory
-    mode: '0700'
-  when:
-    - github_skill_sources is defined
-    - github_skill_sources | length > 0
-    - skills_git_check.rc | default(1) == 0
-
-- name: Clone or update GitHub skill repos
-  ansible.builtin.git:
-    repo: "{{ item.repo }}"
-    dest: >-
-      {{ ansible_facts['user_dir'] }}/.skills/.cache/repos/{{
-      item.repo
-      | regex_replace('^.*github.com[:/]', '')
-      | regex_replace('\\.git$', '')
-      | regex_replace('/', '__') }}
-    version: "{{ item.branch | default('main') }}"
-    update: true
-    force: true
-  loop: "{{ github_skill_sources | default([]) | selectattr('enabled', 'equalto', true) | list }}"
-  when:
-    - github_skill_sources is defined
-    - skills_git_check.rc | default(1) == 0
-
-- name: Find skill directories in GitHub repos
-  ansible.builtin.find:
-    paths: >-
-      {{ ansible_facts['user_dir'] }}/.skills/.cache/repos/{{
-      item.repo
-      | regex_replace('^.*github.com[:/]', '')
-      | regex_replace('\\.git$', '')
-      | regex_replace('/', '__') }}/{{
-      item.skills_path | default('skills') }}
-    file_type: directory
-    recurse: false
-  loop: "{{ github_skill_sources | default([]) | selectattr('enabled', 'equalto', true) | list }}"
-  register: skills_github_dirs
-  when:
-    - github_skill_sources is defined
-    - skills_git_check.rc | default(1) == 0
-
-- name: Sync GitHub skills into ~/.skills/
-  ansible.builtin.copy:
-    src: "{{ skill_dir.1.path }}/"
-    dest: "{{ ansible_facts['user_dir'] }}/.skills/{{ skill_dir.1.path | basename }}/"
-    remote_src: true
-    mode: '0600'
-    directory_mode: '0700'
-  loop: "{{ skills_github_dirs.results | default([]) | selectattr('files', 'defined') | subelements('files') }}"
-  loop_control:
-    loop_var: skill_dir
-  when:
-    - github_skill_sources is defined
-    - skills_git_check.rc | default(1) == 0
-    - >-
-      (skill_dir.0.item.selected_skills is not defined) or
-      (not skill_dir.0.item.selected_skills) or
-      ((skill_dir.1.path | basename) in skill_dir.0.item.selected_skills)
-
 # ── Claude skills symlink ──────────────────────────────────────────────────────
 
 - name: Stat existing skills path for Claude
@@ -147,7 +74,7 @@
 # ── opencode skills symlink ────────────────────────────────────────────────────
 # opencode discovers skills from ~/.config/opencode/skills/*/SKILL.md (and also
 # ~/.claude/skills/*/SKILL.md). Mirror the central ~/.skills directory so every
-# github-sourced and local skill is reachable from opencode without duplication.
+# skill is reachable from opencode without duplication.
 
 - name: Stat existing skills path for opencode
   ansible.builtin.stat:

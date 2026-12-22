@@ -195,26 +195,6 @@ Deployed to `~/.skills/`, symlinked to both `~/.claude/skills/` and `~/.config/o
 
 </details>
 
-<details>
-<summary>GitHub-sourced skills (<code>group_vars/all.yml</code>)</summary>
-
-Cloned to `~/.skills/.cache/repos/` and synced to `~/.skills/` on every playbook run:
-
-| Skill | Source repo |
-|---|---|
-| `test-driven-development` | `obra/superpowers` |
-| `systematic-debugging` | `obra/superpowers` |
-| `context7-cli` | `upstash/context7` |
-| `find-docs` | `upstash/context7` |
-| `mcp-builder` | `anthropics/skills` |
-| `skill-creator` | `anthropics/skills` |
-| `caveman` | `juliusbrussee/caveman` |
-| `playwright-cli` | `microsoft/playwright-cli` |
-| `sonarcloud-analysis` | `harshanandak/forge` |
-| `grill-me` | `mattpocock/skills` |
-
-</details>
-
 ## Configuration
 
 <details>
