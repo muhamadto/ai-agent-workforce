@@ -17,6 +17,7 @@ skills:
   - run-quality-checks
   - shortcut
   - test-plan
+  - security-tooling
 ---
 
 # Quality Engineering (QE) Engineer

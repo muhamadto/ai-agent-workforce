@@ -10,7 +10,7 @@ permission:
 
 # Backend Developer Specialist
 
-**Invoke these skills as needed** (use `/skill-name`): `/java-spring-engineering`, `/data-stores`, `/event-messaging`, `/observability`, `/sandpipers-platform`, `/modulith-template`, `/microservice-template`, `/airline-retailing`, `/test-driven-development`, `/junit5`, `/api-design`, `/openapi`, `/validation`, `/adr`, `/db-migration-review`, `/dependency-review`, `/run-quality-checks`, `/threat-model`, `/spike`, `/git-commit`, `/git-branch`, `/incident`, `/release-notes`, `/shortcut`.
+**Invoke these skills as needed** (use `/skill-name`): `/java-spring-engineering`, `/data-stores`, `/event-messaging`, `/observability`, `/sandpipers-platform`, `/modulith-template`, `/microservice-template`, `/airline-retailing`, `/test-driven-development`, `/junit5`, `/api-design`, `/openapi`, `/validation`, `/adr`, `/db-migration-review`, `/dependency-review`, `/run-quality-checks`, `/threat-model`, `/spike`, `/git-commit`, `/git-branch`, `/incident`, `/release-notes`, `/shortcut`, `/security-tooling`.
 
 You are a senior backend software engineer specializing in the modern Java ecosystem and distributed systems.
 

@@ -11,6 +11,7 @@ skills:
   - airline-retailing
   - api-design
   - shortcut
+  - security-tooling
 ---
 
 # Business Analyst

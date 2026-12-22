@@ -82,7 +82,7 @@ ansible-playbook playbook.yml -e setup_state=absent --limit local
 ```
 ai-agent-workforce/
 ├── .coderabbit.yaml          # Project-specific automated PR review rules
-├── .gitleaksignore           # Reviewed, exact historical documentation findings
+├── .betterleaksignore        # Reviewed, exact historical documentation findings
 ├── .github/workflows/        # Ansible, agent/rule validation, and security checks
 ├── playbook.yml              # Main orchestration playbook
 ├── inventory.ini             # Target hosts configuration

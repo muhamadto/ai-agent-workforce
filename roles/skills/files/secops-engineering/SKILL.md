@@ -96,7 +96,7 @@ Load this skill before any security review, vulnerability analysis, or security-
 ### Secrets Scanning
 
 - **TruffleHog**: Find secrets in git history
-- **GitLeaks**: Detect hardcoded secrets, API keys, tokens
+- **betterleaks**: Detect hardcoded secrets, API keys, tokens
 - **detect-secrets**: Prevent secrets from entering codebase
 - **GitHub Secret Scanning**: Automated secret detection in GitHub repos
 
@@ -219,7 +219,7 @@ Load this skill before any security review, vulnerability analysis, or security-
 - **Secure build environment**: Isolated, ephemeral build agents
 - **Dependency scanning**: SCA tools (Snyk, OWASP Dependency-Check) in pipeline
 - **SAST**: CodeQL, SonarQube in pipeline, fail on high-severity issues
-- **Secrets scanning**: GitLeaks, TruffleHog, detect-secrets before commit
+- **Secrets scanning**: betterleaks, TruffleHog, detect-secrets before commit
 - **Container scanning**: Trivy, Clair for image vulnerabilities
 - **IaC scanning**: Checkov, Terrascan for infrastructure misconfigurations
 - **Code signing**: Sign artifacts, verify signatures before deployment
