@@ -7,7 +7,7 @@ The role is opt-in: an unfiltered run of the main playbook does not install Code
 
 Use a current Codex CLI with custom-agent configuration. The role is verified with Codex CLI 0.160.1.
 It registers agents explicitly through a managed config block, so it does not rely on standalone-file auto-discovery.
-Python 3.11+ is required on the controller for repository agent validation and on the target for configuration validation.
+The storage and configuration guards are native Ansible tasks (`tasks/guard_storage.yml`, `tasks/guard_config.yml`); no helper scripts or extra interpreter are used.
 Install and authenticate Codex yourself; this role does neither.
 
 ```bash
@@ -45,13 +45,11 @@ Parent runtime permission overrides can take precedence over an agent's sandbox 
 Installation fails before deployment if a workforce agent entry, skills namespace or managed directory conflicts with an unmanaged personal resource.
 Uninstall removes only matching symlinks, the managed config block and the marked role-owned agent directory. Replaced personal agent files are preserved.
 Rule/config updates retain backup copies. Empty config files can remain after uninstall.
-Invalid TOML or a workforce registration outside the managed block fails before deployment. Configuration contents are excluded from Ansible output.
-The complete proposed TOML is validated before any installation or removal changes. Incompatible inline `agents` tables
+A malformed managed block or a workforce registration outside the managed block fails before deployment. Configuration contents are excluded from Ansible output.
+The managed-block markers and agent names are checked before any installation or removal changes (Ansible has no TOML parser, so other TOML errors are reported by Codex itself). Inline or dotted `agents` settings
 are rejected without rewriting personal configuration. Directory redirects, non-regular or hardlinked managed payloads,
-ownership markers and configuration files are refused before mutation; marker and configuration reads do not follow symlinks.
-Storage and configuration guards run on the target using its Python interpreter,
-including in check mode. Trusted helper source is supplied inline, so validation
-does not require uploading files or inspecting the controller's home instead.
+ownership markers and configuration files are refused before mutation; marker and configuration files are inspected without following symlinks before they are read.
+The guards are read-only and also run in check mode.
 The ownership marker is `ai-agent-workforce:codex`, with an optional final newline.
 Legacy `ai-agent-workforce` markers migrate on installation only at the original
 `~/.codex/ai-agent-workforce` path. Legacy custom paths fail closed; verify ownership
