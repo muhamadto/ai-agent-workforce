@@ -35,15 +35,20 @@ The link may remain dangling until the shared skills role is installed. Removing
 | `~/.codex/ai-agent-workforce/.managed` | Ownership marker used to guard updates and removal |
 | `~/.codex/agents/*.toml` | Entry-point symlinks for the native agents |
 | `~/.codex/config.toml` | Managed workforce agent-registration tables; personal settings are retained |
+| `~/.codex/AGENTS.md` | Symlink to the shared `~/.instructions/AGENTS.md` |
+| `~/.instructions/AGENTS.md` | Canonical global rules shared by all three CLIs |
 | `~/.agents/skills/ai-agent-workforce` | Namespaced symlink to the central `~/.skills` directory |
 
 Existing `config.toml` settings are retained while a namespaced agent-registration block is added.
 `auth.json`, sessions, personal agents, personal skills, model selection, reasoning effort, approvals and MCP settings are not overwritten.
+Global rules use the Claude baseline in the single `roles/instructions/files/AGENTS.md` source.
+Shared communication, workflow, specialist-delegation and skills/safety changes belong there, not in separate client copies.
 All agents inherit the parent model and reasoning settings. The architecture guardian and principal engineer additionally request a read-only sandbox and explicitly prohibit mutation in their instructions.
 Parent runtime permission overrides can take precedence over an agent's sandbox setting; read-only configuration is not an independent security boundary.
 
 Installation fails before deployment if a workforce agent entry, skills namespace or managed directory conflicts with an unmanaged personal resource.
 Uninstall removes only matching symlinks, the managed config block and the marked role-owned agent directory. Replaced personal agent files are preserved.
+Shared instructions survive removal. An existing personal `AGENTS.md` blocks installation rather than being overwritten; merge its additions into the canonical source first.
 Rule/config updates retain backup copies. Empty config files can remain after uninstall.
 A malformed managed block or a workforce registration outside the managed block fails before deployment. Configuration contents are excluded from Ansible output.
 The managed-block markers and agent names are checked before any installation or removal changes (Ansible has no TOML parser, so other TOML errors are reported by Codex itself). Inline or dotted `agents` settings
