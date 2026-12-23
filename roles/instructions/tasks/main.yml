@@ -1,0 +1,45 @@
+---
+- name: Inspect global instruction entry point
+  ansible.builtin.stat:
+    path: "{{ instructions_destination }}"
+    follow: false
+    get_checksum: false
+  register: instructions_entry
+
+- name: Refuse to replace personal instructions
+  ansible.builtin.assert:
+    that:
+      - >-
+        not instructions_entry.stat.exists or
+        (instructions_entry.stat.islnk | default(false) and
+         instructions_entry.stat.lnk_target | default('') == instructions_file)
+    fail_msg: >-
+      {{ instructions_destination }} already exists and is not the managed link.
+      Merge anything you want to keep into roles/instructions/files/AGENTS.md
+      and move the file aside; nothing has been overwritten.
+
+- name: Ensure shared instructions directory exists
+  ansible.builtin.file:
+    path: "{{ instructions_home }}"
+    state: directory
+    mode: '0700'
+
+- name: Install shared instructions
+  ansible.builtin.copy:
+    src: AGENTS.md
+    dest: "{{ instructions_file }}"
+    backup: true
+    mode: '0600'
+
+- name: Ensure client instruction directory exists
+  ansible.builtin.file:
+    path: "{{ instructions_destination | dirname }}"
+    state: directory
+    mode: '0700'
+
+- name: Link client to shared instructions
+  ansible.builtin.file:
+    src: "{{ instructions_file }}"
+    dest: "{{ instructions_destination }}"
+    state: link
+    force: "{{ ansible_check_mode }}"

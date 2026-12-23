@@ -81,6 +81,7 @@ CLAUDE.md
 !roles/litellm/files/CLAUDE.md
 GEMINI.md
 AGENTS.md
+!roles/instructions/files/AGENTS.md
 /.claude/
 /.context/
 .cursorrules
