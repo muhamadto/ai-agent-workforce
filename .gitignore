@@ -78,7 +78,6 @@ ENV/
 # AI context files — rot fast, token-heavy, machine-specific
 CLAUDE.md
 !roles/claude/files/CLAUDE.md
-!roles/litellm/files/CLAUDE.md
 GEMINI.md
 AGENTS.md
 /.claude/

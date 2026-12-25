@@ -12,8 +12,9 @@ documentation examples: an identical sequential demonstration payload appears
 in shell fences, with no runtime reference. Only these four findings are
 excepted. Their values are intentionally not reproduced here.
 
-The owner explicitly confirmed on 7 October 2026 that the exposed LiteLLM
-credential was revoked or rotated. All four specialists reviewed this attestation
+The owner explicitly confirmed on 7 October 2026 that the exposed credential of
+a local model proxy was revoked or rotated, and on 25 December 2026 that the
+proxy itself is decommissioned. All four specialists reviewed this attestation
 and approved only the two historical client-settings fingerprints at line 37,
 in commits `62a925c47b9f32827df634a3f7a1fda0e7b1b1aa` and
 `dcd6b1aad272874b1587bdf7d7e2139305b273e8`.
