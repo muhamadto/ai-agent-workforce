@@ -123,7 +123,7 @@ mvn sonar:sonar -Dsonar.host.url=... -Dsonar.login=<token>   # SonarQube
 - SonarQube quality gate, Checkstyle, PMD, SpotBugs all green
 - Spotless-enforced formatting (Google Java Style)
 - Mutation testing with PIT to verify test quality
-- OWASP Dependency-Check / Snyk for CVE detection
+- OWASP Dependency-Check / OSV-Scanner for CVE detection
 - JavaDoc for public APIs; ADRs for architectural decisions
 
 ### Testing Stack
@@ -141,7 +141,7 @@ gh pr view 123 && gh pr checks           # PR status via GitHub CLI
 docker build -t myapp:latest . && docker compose up -d
 ```
 
-- Pipeline stages: build → test (`mvn verify`) → quality (SonarQube gate) → security (Dependency-Check/Snyk) → optional native image → deploy
+- Pipeline stages: build → test (`mvn verify`) → quality (SonarQube gate) → security (Dependency-Check/OSV-Scanner) → optional native image → deploy
 - Before committing, always run the [/run-quality-checks](../run-quality-checks/SKILL.md) skill
 
 ## Related Skills

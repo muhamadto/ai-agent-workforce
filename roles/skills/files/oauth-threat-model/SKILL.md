@@ -141,7 +141,7 @@ For each Medium / High / Critical risk, specify:
 | Risk | Control | Implementation | Validation |
 |------|---------|---------------|------------|
 | PKCE bypass | Enforce `code_verifier` server-side | Reject token requests without verifier if challenge was sent | Integration test: token request without verifier → 400 |
-| Token in localStorage | Move to HttpOnly cookie | Set-Cookie with HttpOnly, Secure, SameSite=Strict | OWASP ZAP scan; manual browser inspection |
+| Token in localStorage | Move to HttpOnly cookie | Set-Cookie with HttpOnly, Secure, SameSite=Strict | Nuclei scan; manual browser inspection |
 | Redirect URI wildcard | Exact URI match | Allowlist in client registration; reject partial matches | Unit test with altered redirect_uri → 400 |
 
 ---
