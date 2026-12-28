@@ -31,7 +31,7 @@ Load this skill before planning, writing, or reviewing tests and quality gates.
 | API | REST/gRPC contract | RestAssured, Karate, gRPC testing |
 | E2E | Full user journey | Playwright, Selenium, Cypress |
 | Performance | Load and stress | Gatling, k6, JMeter |
-| Security | Vulnerability scanning | OWASP ZAP, Burp Suite |
+| Security | Vulnerability scanning | Nuclei, Burp Suite |
 | Accessibility | WCAG compliance | Axe, Lighthouse |
 | Contract | API compatibility | Pact (consumer-driven contract testing) |
 
@@ -122,7 +122,7 @@ quality-gate:
   - unit-tests: coverage ≥ 90%
   - integration-tests: coverage ≥ 80%
   - sast: no high-severity findings (SonarQube, CodeQL)
-  - sca: no critical CVEs (OWASP Dependency-Check, Snyk)
+  - sca: no critical CVEs (OWASP Dependency-Check, OSV-Scanner)
   - performance: P95 < 200ms, error rate < 0.1%
   - contract-tests: all consumer contracts satisfied
 ```

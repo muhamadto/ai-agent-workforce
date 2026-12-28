@@ -166,7 +166,7 @@ Load this skill before writing, reviewing, or designing frontend code.
 - **CSRF Protection**: Use CSRF tokens, SameSite cookies
 - **Content Security Policy (CSP)**: Restrict script sources, prevent inline scripts
 - **HTTPS Only**: Secure communication, HSTS headers
-- **Dependency Auditing**: npm audit, Dependabot, Snyk for CVE detection
+- **Dependency Auditing**: npm audit, Dependabot, OSV-Scanner for CVE detection
 - **Secrets Management**: Never commit API keys, use environment variables (NEXT_PUBLIC_ prefix for Next.js)
 - **Input Validation**: Client-side validation for UX + server-side validation for security
 - **Authentication**: Secure token storage (HttpOnly cookies for web, Keychain/Keystore for mobile)

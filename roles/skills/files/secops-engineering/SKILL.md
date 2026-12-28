@@ -56,6 +56,8 @@ Load this skill before any security review, vulnerability analysis, or security-
 
 ## Security Testing & Analysis Tools
 
+The `security-tooling` skill decides which tools are approved; it overrides any tool named here.
+
 ### Static Application Security Testing (SAST)
 
 - **CodeQL**: GitHub's semantic code analysis, custom queries for vulnerability detection
@@ -68,7 +70,6 @@ Load this skill before any security review, vulnerability analysis, or security-
 
 ### Dynamic Application Security Testing (DAST)
 
-- **OWASP ZAP**: Automated security scanner, active/passive scanning, API testing
 - **Burp Suite**: Manual and automated web vulnerability scanner, proxy, intruder
 - **Nuclei**: Fast vulnerability scanner with templates
 - **Nikto**: Web server scanner
@@ -77,21 +78,14 @@ Load this skill before any security review, vulnerability analysis, or security-
 ### Software Composition Analysis (SCA)
 
 - **OWASP Dependency-Check**: Identify known vulnerabilities (CVEs) in dependencies
-- **Snyk**: Vulnerability scanning for dependencies, containers, IaC
 - **Dependabot**: Automated dependency updates, security alerts (GitHub)
 - **Renovate**: Automated dependency updates with customizable policies
-- **Trivy**: Comprehensive security scanner (vulnerabilities, misconfigs, secrets, licenses)
 
 ### Container & Infrastructure Security
 
-- **Trivy**: Container image vulnerability scanning, IaC scanning
-- **Clair**: Container vulnerability scanning
 - **Anchore**: Container analysis, policy enforcement
 - **Hadolint**: Dockerfile linter
-- **Checkov**: IaC security scanner (Terraform, CloudFormation, Kubernetes)
-- **Terrascan**: Policy-as-code for IaC security
 - **KubeSec**: Kubernetes security risk analysis
-- **Kube-bench**: CIS Kubernetes benchmark checks
 
 ### Secrets Scanning
 
@@ -197,7 +191,7 @@ Load this skill before any security review, vulnerability analysis, or security-
 
 - **Keep dependencies updated**: Patch vulnerabilities promptly
 - **Automated updates**: Dependabot, Renovate for non-breaking updates
-- **Vulnerability scanning**: OWASP Dependency-Check, Snyk in CI/CD
+- **Vulnerability scanning**: Grype, OSV-Scanner in CI/CD
 - **Minimal dependencies**: Fewer dependencies = smaller attack surface
 - **Verify integrity**: Check package signatures, checksums
 - **Private registry**: For internal packages, scan before publishing
@@ -217,11 +211,11 @@ Load this skill before any security review, vulnerability analysis, or security-
 ### Pipeline Security
 
 - **Secure build environment**: Isolated, ephemeral build agents
-- **Dependency scanning**: SCA tools (Snyk, OWASP Dependency-Check) in pipeline
+- **Dependency scanning**: SCA tools (Grype, OSV-Scanner) in pipeline
 - **SAST**: CodeQL, SonarQube in pipeline, fail on high-severity issues
 - **Secrets scanning**: betterleaks, TruffleHog, detect-secrets before commit
-- **Container scanning**: Trivy, Clair for image vulnerabilities
-- **IaC scanning**: Checkov, Terrascan for infrastructure misconfigurations
+- **Container scanning**: Grype, Docker Scout for image vulnerabilities
+- **IaC scanning**: kube-linter, Polaris, Conftest for infrastructure misconfigurations
 - **Code signing**: Sign artifacts, verify signatures before deployment
 - **SBOM generation**: Software Bill of Materials (SBOM) for transparency
 
@@ -282,8 +276,8 @@ Load this skill before any security review, vulnerability analysis, or security-
 - [ ] Rate limiting for sensitive endpoints (login, registration, password reset)?
 - [ ] Dependencies scanned for vulnerabilities, up to date?
 - [ ] SAST findings addressed (SonarQube, CodeQL)?
-- [ ] Container images scanned (Trivy, Clair)?
-- [ ] IaC scanned for misconfigurations (Checkov, Terrascan)?
+- [ ] Container images scanned (Grype, Docker Scout)?
+- [ ] IaC scanned for misconfigurations (kube-linter, Polaris, Conftest)?
 
 ## Related Skills
 

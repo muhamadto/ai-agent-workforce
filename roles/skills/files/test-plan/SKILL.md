@@ -44,7 +44,7 @@ List the highest-risk areas:
 | Integration | Component interactions: API → service → repository → real DB | ≥80% | Testcontainers / RestAssured |
 | E2E | Critical user journeys end to end | 100% of critical paths | Playwright / Cypress / Appium |
 | Performance | High-traffic endpoints under load | P95 < 200ms (read), < 500ms (write) | Gatling / k6 |
-| Security | OWASP Top 10 for new endpoints | All critical paths | ZAP / Burp / manual |
+| Security | OWASP Top 10 for new endpoints | All critical paths | Nuclei / Burp / manual |
 | Contract | API compatibility with consumers | All consumer contracts | Pact |
 
 Only include layers relevant to the feature — a configuration change may need only unit tests; a new public API needs all layers.
