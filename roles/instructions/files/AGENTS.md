@@ -2,7 +2,7 @@
 
 Applies to every session in Claude Code, OpenCode and Codex. Project-level CLAUDE.md or AGENTS.md files add or override for their context.
 
-> **Rule for maintaining this file:** If the agent can infer it from the code, do not put it here. Global instructions carry rules and constraints — not documentation of what the code already says. Edit instructions/AGENTS.md as the single source for Claude Code, OpenCode and Codex, then redeploy the shared instructions.
+> **Rule for maintaining this file:** If the agent can infer it from the code, do not put it here. Global instructions carry rules and constraints — not documentation of what the code already says. Edit roles/instructions/files/AGENTS.md as the single source for Claude Code, OpenCode and Codex, then redeploy the shared instructions.
 
 ---
 
