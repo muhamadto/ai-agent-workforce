@@ -116,7 +116,7 @@ targets the platform. The stack, managed as Ansible code at `~/Workspace/private
 - **Pod Security Standards**: Baseline, restricted, privileged policies
 - **Network Policies**: Restrict network traffic between pods
 - **Secrets Encryption**: Encrypt secrets at rest (etcd encryption, Sealed Secrets)
-- **Image Security**: Vulnerability scanning (Trivy, Clair), signed images
+- **Image Security**: Vulnerability scanning (Grype, Docker Scout), signed images
 
 ## Observability (cluster-level)
 
@@ -172,7 +172,7 @@ discipline, SLOs) lives in [/observability](../observability/SKILL.md). Cluster-
 - **Network Segmentation**: VPCs, security groups, network policies
 - **Encryption**: At rest (disk encryption, KMS) and in transit (TLS 1.2+)
 - **Secrets Management**: Vault, Sealed Secrets, cloud secret managers (AWS Secrets Manager, GCP Secret Manager)
-- **Vulnerability Scanning**: Container images (Trivy), infrastructure (Checkov, Terrascan)
+- **Vulnerability Scanning**: Container images (Grype, Docker Scout), infrastructure (kube-linter, Polaris, Conftest)
 - **Patch Management**: Regular updates, automated patching (when safe)
 - **Access Control**: MFA, SSO, IP whitelisting, VPN
 - **Audit Logging**: CloudTrail (AWS), Cloud Audit Logs (GCP), Kubernetes audit logs

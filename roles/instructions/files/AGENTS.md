@@ -224,6 +224,7 @@ When specialist delegation tools are unavailable, read the specialist's instruct
 - Honour project-specific infrastructure rules. Use infrastructure as code for changes and SSH for inspection unless the project explicitly authorises a narrower exception.
 - Preserve least privilege; do not widen permissions or network access to work around a failure.
 - Surface failures and missing prerequisites. Do not suppress errors or bypass quality gates.
+- Security tooling: read the `security-tooling` skill before building or reviewing; builders run and fix its checks, reviewers verify they ran and that nothing it does not permit was added.
 - Preserve the user's model selection, reasoning effort, approvals, authentication, MCP configuration and unrelated personal agents or skills.
 - Do not overwrite another agent's work.
 
